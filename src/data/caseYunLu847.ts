@@ -1,0 +1,271 @@
+import type { CaseData } from '../types/investigation'
+
+export const caseYunLu847: CaseData = {
+  id: 'yunlu-847',
+  title: '云鹭航空 847 号',
+  subtitle: '黑匣子剧场 · 关卡 1',
+  tagline: '进近失控 · 配平螺杆之谜',
+  flight: 'YL847',
+  route: '成都双流 CTU → 深圳宝安 SZX',
+  aircraft: 'YT-90（双发窄体客机，虚构）',
+  date: '2024年3月15日 14:32（UTC+8）',
+  difficulty: 1,
+  difficultyLabel: '入门',
+  features: ['timeline', 'cvr', 'hypothesis', 'decoy'],
+  briefing: `一架执行国内航班的客机在进近阶段突然失控，以近乎俯冲的姿态坠毁于丘陵地带，机上 156 人遇难。
+驾驶舱语音记录器（CVR）与飞行数据记录器（FDR）已回收。你的任务：还原时间线、解码声纹、
+建立证据因果链、排除错误假设，并提交调查结论。`,
+  timelineEvents: [
+    { id: 't1', time: '14:20', label: '正常下降进近', detail: '自动驾驶接通，高度 10,000 m' },
+    { id: 't2', time: '14:26', label: '配平异常报告', detail: '机组感到俯仰操纵力异常增大' },
+    { id: 't3', time: '14:28', label: '俯仰失控', detail: 'CVR 记录「拉不住」；高度剧烈振荡' },
+    { id: 't4', time: '14:32', label: '坠毁', detail: '雷达信号消失于丘陵地带' },
+  ],
+  cvrMarkers: [
+    {
+      id: 'cm1',
+      position: 22,
+      label: '14:26:08',
+      transcript: '副驾：「配平怎么越来越沉？」',
+      relatedEvidenceId: 'cvr-01',
+    },
+    {
+      id: 'cm2',
+      position: 48,
+      label: '14:28:12',
+      transcript: '背景：金属咔嗒声（螺杆打滑特征）',
+      relatedEvidenceId: 'cvr-02',
+    },
+    {
+      id: 'cm3',
+      position: 72,
+      label: '14:28:41',
+      transcript: '机长：「俯仰在跑……不知道机头在上还是在下」',
+      relatedEvidenceId: 'cvr-01',
+    },
+  ],
+  hypotheses: [
+    {
+      id: 'h1',
+      statement: '事故由进近阶段风切变引发',
+      correctVerdict: 'reject',
+      requiredEvidenceIds: ['weather-01'],
+      explanation: 'METAR 显示天气良好，无风切变预警，可排除。',
+    },
+    {
+      id: 'h2',
+      statement: '非 OEM 替代件加速螺杆磨损是根本原因之一',
+      correctVerdict: 'confirm',
+      requiredEvidenceIds: ['maint-01', 'lab-01'],
+      explanation: '维修记录与实验室报告相互印证件号不符。',
+    },
+    {
+      id: 'h3',
+      statement: '飞行员故意俯冲属于直接原因',
+      correctVerdict: 'reject',
+      requiredEvidenceIds: ['cvr-01', 'radar-01'],
+      explanation: 'CVR 与雷达均显示非指令性俯仰振荡，机组在对抗故障。',
+    },
+  ],
+  decoyPairs: [
+    {
+      evidenceA: 'weather-01',
+      evidenceB: 'cvr-01',
+      hint: '天气良好，与俯仰失控无因果关联——勿被表象误导。',
+    },
+    {
+      evidenceA: 'weather-01',
+      evidenceB: 'radar-01',
+      hint: '雷达振荡是结果而非天气所致，请寻找机械证据链。',
+    },
+  ],
+  evidences: [
+    {
+      id: 'cvr-01',
+      category: 'cvr',
+      title: 'CVR · 14:28:41',
+      time: '14:28:41',
+      content:
+        '机长：「俯仰在跑，我拉不住……不知道机头在上还是在下。」副驾：「安定面！检查安定面配平！」',
+      highlight: '失去俯仰控制能力',
+      relatedFactorId: 'loss-of-control',
+    },
+    {
+      id: 'cvr-02',
+      category: 'cvr',
+      title: 'CVR · 背景音',
+      time: '14:28:12–14:29:05',
+      content:
+        '背景持续出现不规则金属「咔嗒」声，频率随俯仰摆动加快。声学专家标注：与螺杆传动机构打滑特征吻合。',
+      highlight: '螺杆/螺母机构异常',
+      relatedFactorId: 'jackscrew-failure',
+    },
+    {
+      id: 'radar-01',
+      category: 'radar',
+      title: '二次雷达高度曲线',
+      content:
+        '进近阶段高度在约 8,200 m 至 11,500 m 之间剧烈振荡，垂直速度峰值 ±40 m/s，不符合正常机动。',
+      highlight: '非指令性俯仰振荡',
+      relatedFactorId: 'loss-of-control',
+    },
+    {
+      id: 'weather-01',
+      category: 'weather',
+      title: '气象报文 METAR',
+      content:
+        '目的地机场：风向 120°/6kt，能见度 10 km，少云，温度 24°C，无风切变预警，无雷暴。',
+      highlight: '可排除恶劣天气',
+      isRedHerring: true,
+    },
+    {
+      id: 'maint-01',
+      category: 'maintenance',
+      title: '航后维修记录 #M-8842',
+      content:
+        '45 天前更换水平安定面配平螺杆组件，件号记录为「YT-90-ALT-TRIM-07」，非原厂 AMM 推荐件号。',
+      highlight: '非原厂替代件',
+      relatedFactorId: 'wrong-part',
+    },
+    {
+      id: 'maint-02',
+      category: 'maintenance',
+      title: '历次航后检查摘要',
+      content:
+        '过去 3 次航后检查均记录「配平螺杆润滑不足、转动阻力偏大」，仅做润滑处理，未按手册报废更换。',
+      highlight: '重复缺陷未升级',
+      relatedFactorId: 'sms-gap',
+    },
+    {
+      id: 'wreck-01',
+      category: 'wreckage',
+      title: '残骸检验 · 螺杆螺母',
+      content:
+        '现场回收的配平螺杆螺母螺纹严重磨损，金属屑呈蓝紫色回火色，表明长期过载滑动摩擦后失效。',
+      highlight: '机械磨损至失效',
+      relatedFactorId: 'jackscrew-failure',
+    },
+    {
+      id: 'lab-01',
+      category: 'wreckage',
+      title: '材料实验室报告',
+      content:
+        '替代件螺杆螺距公差超出 OEM 规范 0.08 mm，与螺母配合应力集中，加速疲劳剥落。',
+      highlight: '件号不符 → 加速磨损',
+      relatedFactorId: 'wrong-part',
+    },
+  ],
+  causalLinks: [
+    {
+      id: 'link-1',
+      evidenceA: 'maint-01',
+      evidenceB: 'lab-01',
+      factorId: 'wrong-part',
+      label: '备件链',
+      insight: '非认证替代件导致螺杆-螺母配合异常，磨损加速。',
+    },
+    {
+      id: 'link-2',
+      evidenceA: 'cvr-02',
+      evidenceB: 'wreck-01',
+      factorId: 'jackscrew-failure',
+      label: '机械失效链',
+      insight: 'CVR 声学特征与残骸吻合：配平螺杆螺母机构失效。',
+    },
+    {
+      id: 'link-3',
+      evidenceA: 'cvr-01',
+      evidenceB: 'radar-01',
+      factorId: 'loss-of-control',
+      label: '失控链',
+      insight: '机组无法维持俯仰，雷达显示剧烈高度振荡直至坠毁。',
+    },
+    {
+      id: 'link-4',
+      evidenceA: 'maint-02',
+      evidenceB: 'maint-01',
+      factorId: 'sms-gap',
+      label: '安全管理链',
+      insight: '重复性缺陷未按 SMS 程序升级，替代件问题未被发现。',
+    },
+  ],
+  parallels: [
+    {
+      factorId: 'wrong-part',
+      title: '阿拉斯加航空 261 号',
+      date: '2000年1月31日',
+      flight: 'AS261 · MD-83',
+      summary:
+        '水平安定面配平螺杆螺母因润滑不足与材料磨损失效，机组失去俯仰控制坠海。',
+      lesson: '关键适航部件严禁使用未认证替代件。',
+    },
+    {
+      factorId: 'jackscrew-failure',
+      title: '阿拉斯加航空 261 号',
+      date: '2000年1月31日',
+      flight: 'AS261',
+      summary: '坠毁前 CVR 同样记录到螺杆机构「咔嗒」声与俯仰失控。',
+      lesson: '异响是机械灾难的早期语言——维修人员必须有权立即停飞。',
+    },
+    {
+      factorId: 'loss-of-control',
+      title: '胜安航空 222 号',
+      date: '2014年7月23日',
+      flight: 'GE222',
+      summary: '进近阶段失速坠毁。本案例则提示机械故障可瞬间剥夺操纵余度。',
+      lesson: '进近阶段能量管理至关重要。',
+    },
+    {
+      factorId: 'sms-gap',
+      title: '瓦卢杰航空 592 号',
+      date: '1996年5月11日',
+      flight: 'VJ592',
+      summary: '货舱违规运载氧气瓶引发火灾，事前隐患报告未被采纳。',
+      lesson: 'SMS 必须让一线报告「能停飞」。',
+    },
+  ],
+  reportOptions: [
+    {
+      id: 'd1',
+      group: 'direct',
+      label: '水平安定面配平螺杆螺母磨损断裂，导致俯仰配平失效',
+      correct: true,
+      feedback: '正确。实验室与残骸证据支持机械失效为直接原因。',
+    },
+    {
+      id: 'd2',
+      group: 'direct',
+      label: '遭遇严重风切变导致失速',
+      correct: false,
+      feedback: '气象报文显示进近条件良好，无风切变预警。',
+    },
+    {
+      id: 'r1',
+      group: 'root',
+      label: '使用非 OEM 认证替代件 + 维修体系未对重复润滑缺陷升级处理',
+      correct: true,
+      feedback: '正确。典型的「直接原因 vs 组织/管理根因」分层。',
+    },
+    {
+      id: 'r2',
+      group: 'root',
+      label: '飞行员操作失误是唯一根本原因',
+      correct: false,
+      feedback: '机组在极端故障下已尽力；根因在于维护与件号管理。',
+    },
+    {
+      id: 'c1',
+      group: 'contributing',
+      label: '三次航后检查记录润滑不足却未触发报废更换',
+      correct: true,
+      feedback: '正确。属于组织因素中的「隐患未闭环」。',
+    },
+    {
+      id: 'c2',
+      group: 'contributing',
+      label: '乘客行李超重导致重心超限',
+      correct: false,
+      feedback: '无证据支持载重或重心异常。',
+    },
+  ],
+}

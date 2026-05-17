@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>黑匣子剧场 · 项目封面</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #080a10;
+        --panel: #12151e;
+        --amber: #ff8c32;
+        --amber-glow: rgba(255, 140, 50, 0.35);
+        --teal: #2dd4bf;
+        --text: #e8eaef;
+        --muted: #8b92a5;
+        --dim: #5c6378;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        min-height: 100vh;
+        font-family: 'Noto Sans SC', system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .sky {
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 90% 60% at 50% -10%, rgba(255, 140, 50, 0.14), transparent 55%),
+          radial-gradient(ellipse 50% 40% at 100% 80%, rgba(45, 212, 191, 0.08), transparent 50%),
+          radial-gradient(ellipse 40% 30% at 0% 60%, rgba(60, 80, 140, 0.12), transparent 45%),
+          var(--bg);
+        z-index: 0;
+      }
+
+      .grid {
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
+        z-index: 0;
+      }
+
+      .plane-svg {
+        position: fixed;
+        right: -5%;
+        top: 18%;
+        width: min(55vw, 520px);
+        opacity: 0.12;
+        z-index: 0;
+        pointer-events: none;
+        color: var(--amber);
+      }
+
+      .cover {
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 24px 32px;
+        text-align: center;
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 28px;
+      }
+
+      .badge {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 140, 50, 0.4);
+        color: var(--amber);
+        background: rgba(255, 140, 50, 0.08);
+      }
+
+      .badge.teal {
+        border-color: rgba(45, 212, 191, 0.4);
+        color: var(--teal);
+        background: rgba(45, 212, 191, 0.08);
+      }
+
+      h1 {
+        font-size: clamp(2.8rem, 8vw, 4.2rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-bottom: 12px;
+        background: linear-gradient(135deg, #fff 0%, #ffb347 50%, var(--amber) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .en-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: clamp(0.85rem, 2.5vw, 1rem);
+        letter-spacing: 0.35em;
+        color: var(--dim);
+        text-transform: uppercase;
+        margin-bottom: 32px;
+      }
+
+      .tagline {
+        max-width: 640px;
+        font-size: clamp(1rem, 2.5vw, 1.2rem);
+        line-height: 1.75;
+        color: var(--muted);
+        margin-bottom: 40px;
+      }
+
+      .tagline strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        max-width: 720px;
+        margin-bottom: 48px;
+      }
+
+      .feature {
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 14px 20px;
+        font-size: 13px;
+        color: var(--muted);
+        min-width: 140px;
+      }
+
+      .feature span {
+        display: block;
+        font-size: 20px;
+        margin-bottom: 6px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: center;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 32px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: transform 0.15s, box-shadow 0.2s;
+      }
+
+      .btn-primary {
+        color: #0a0c12;
+        background: linear-gradient(135deg, var(--amber), #ffb347);
+        box-shadow: 0 4px 28px var(--amber-glow);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 36px var(--amber-glow);
+      }
+
+      .btn-ghost {
+        color: var(--muted);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(18, 21, 30, 0.8);
+      }
+
+      .btn-ghost:hover {
+        border-color: rgba(45, 212, 191, 0.4);
+        color: var(--teal);
+      }
+
+      footer {
+        position: relative;
+        z-index: 1;
+        padding: 24px;
+        text-align: center;
+        font-size: 12px;
+        color: var(--dim);
+        letter-spacing: 0.05em;
+      }
+
+      footer p + p {
+        margin-top: 6px;
+      }
+
+      .recorder {
+        position: fixed;
+        bottom: 32px;
+        left: 32px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: conic-gradient(from 200deg, #c45c26, #1a1a1a 40%, #2a2a2a 60%, #c45c26);
+        box-shadow:
+          0 0 0 3px #333,
+          0 0 24px rgba(255, 140, 50, 0.2);
+        z-index: 1;
+        opacity: 0.7;
+      }
+
+      .recorder::after {
+        content: '';
+        position: absolute;
+        inset: 14px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #444, #111);
+      }
+
+      @media (max-width: 600px) {
+        .recorder {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+    <div class="grid" aria-hidden="true"></div>
+    <svg
+      class="plane-svg"
+      viewBox="0 0 400 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M20 60 L80 58 L120 45 L200 42 L280 45 L320 58 L380 60 L320 62 L200 68 L80 62 Z"
+        stroke="currentColor"
+        stroke-width="1.5"
+        fill="rgba(255,140,50,0.15)"
+      />
+      <path d="M200 42 L200 25 L210 42" stroke="currentColor" stroke-width="1" />
+      <path d="M140 50 L160 35 L180 48" stroke="currentColor" stroke-width="1" />
+      <path d="M220 48 L240 35 L260 50" stroke="currentColor" stroke-width="1" />
+    </svg>
+    <div class="recorder" aria-hidden="true" title="黑匣子"></div>
+
+    <main class="cover">
+      <div class="badge-row">
+        <span class="badge">翼创云端</span>
+        <span class="badge teal">赛题四 · 黑匣子剧场</span>
+        <span class="badge">Vue 3 + Vite</span>
+      </div>
+
+      <h1>黑匣子剧场</h1>
+      <p class="en-title">Black Box Theater</p>
+
+      <p class="tagline">
+        以互动解谜方式还原三起虚构航空事故的调查全过程，通过<strong>时间线拼图、CVR 声纹解码、证据因果链与假设推演</strong>，让玩家在侦破中理解真实航空安全教训。
+      </p>
+
+      <div class="features">
+        <div class="feature"><span>📂</span>三关卡递进解锁</div>
+        <div class="feature"><span>🎙</span>CVR 语音合成</div>
+        <div class="feature"><span>🔗</span>因果链 + 干扰项</div>
+        <div class="feature"><span>📜</span>真实历史对照</div>
+      </div>
+
+      <div class="actions">
+        <a href="./index.html" class="btn btn-primary">进入 Demo →</a>
+        <a href="./index.html" class="btn btn-ghost">启动应用</a>
+      </div>
+    </main>
+
+    <footer>
+      <p>Trae on Campus · 航空主题互动科普</p>
+      <p>虚构案例仅供竞赛演示 · 历史教训来自真实航空史</p>
+    </footer>
+  </body>
+</html>
